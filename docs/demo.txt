@@ -1,0 +1,20 @@
+$ make demo
+DB_BIN=/Users/davidnkairu/Developer/Project100/050-embedded-storage-engine/build/storage-engine python3 tests/demo.py
+$ storage-engine INIT <owned-scratch-db>
+OK	INIT
+$ storage-engine PUT <owned-scratch-db> ('alpha', 'first')
+OK	PUT
+$ storage-engine PUT <owned-scratch-db> ('empty', '')
+OK	PUT
+$ storage-engine PUT <owned-scratch-db> ('alpha', 'replacement')
+OK	PUT
+$ storage-engine GET <owned-scratch-db> ('alpha',)
+VALUE	alpha	length=11	hex=7265706c6163656d656e74
+$ storage-engine LIST <owned-scratch-db>
+KEY	alpha	length=11	sequence=3
+KEY	empty	length=0	sequence=2
+$ storage-engine DELETE <owned-scratch-db> ('empty',)
+OK	DELETE
+$ storage-engine STATS <owned-scratch-db>
+STATS	live_entries=1	history_records=4	put_records=3	delete_records=1	live_key_bytes=5	live_value_bytes=11	file_bytes=180	next_sequence=5
+Each command ran in a new process; the final reads replayed the append-only history.

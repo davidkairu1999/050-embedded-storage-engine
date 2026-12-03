@@ -1,0 +1,67 @@
+{
+  "project": "050",
+  "date": "2026-12-02",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "platform": "Darwin arm64",
+  "python": "Python 3.10.11",
+  "unit_cases": 13,
+  "unit_assertions": 26144,
+  "randomized_operations": 300,
+  "integration_tests": 17,
+  "assertion_count_note": "Recorded local count; path-component fault sweeps can produce different assertion counts on another host.",
+  "checks": {
+    "normal": "PASS",
+    "debug": "PASS",
+    "test": "PASS",
+    "asan": "PASS",
+    "ubsan": "PASS",
+    "coverage": "PASS",
+    "analyze": "PASS",
+    "demo": "PASS"
+  },
+  "coverage": {
+    "branches": {
+      "count": 506,
+      "covered": 456,
+      "notcovered": 50,
+      "percent": 90.11857707509881
+    },
+    "functions": {
+      "count": 37,
+      "covered": 37,
+      "percent": 100
+    },
+    "instantiations": {
+      "count": 43,
+      "covered": 43,
+      "percent": 100
+    },
+    "lines": {
+      "count": 433,
+      "covered": 425,
+      "percent": 98.15242494226328
+    },
+    "mcdc": {
+      "count": 0,
+      "covered": 0,
+      "notcovered": 0,
+      "percent": 0
+    },
+    "regions": {
+      "count": 816,
+      "covered": 793,
+      "notcovered": 23,
+      "percent": 97.18137254901961
+    }
+  },
+  "static_analysis": "Clang analyzer on src/main.c, src/db.c, src/io.c and src/format.c: exit 0, zero diagnostics.",
+  "directory_fsync": "PASS on owned macOS temporary directories during actual initialization tests; both file and parent fsync are mandatory. Linux result belongs to matching CI.",
+  "durability_scope": "Acknowledgment follows successful complete append and OS fsync; injected errors and restart tests do not prove physical power-loss durability.",
+  "audit": "Not applicable: no third-party C runtime dependencies; no vulnerability-audit result claimed.",
+  "tsan": "Not applicable: single-owner, single-threaded engine; lifetime advisory flock serializes cooperating processes.",
+  "learning": {
+    "documentationReviewed": false,
+    "personalWalkthrough": false,
+    "independentChange": false
+  }
+}
